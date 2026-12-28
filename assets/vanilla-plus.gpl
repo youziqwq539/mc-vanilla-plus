@@ -1,0 +1,112 @@
+GIMP Palette
+Name: MC Vanilla Plus
+Columns: 9
+#
+ 40  25  31  walnut.1
+ 55  32  35  walnut.2
+ 69  37  38  walnut.3
+ 85  46  41  walnut.4
+103  56  44  walnut.5
+120  69  48  walnut.6
+145  88  59  walnut.7
+ 57  29  32  cherry.1
+ 81  32  33  cherry.2
+105  42  35  cherry.3
+130  58  41  cherry.4
+155  73  46  cherry.5
+173  90  51  cherry.6
+197 120  70  cherry.7
+ 68  35  42  brass.1
+ 93  48  34  brass.2
+116  64  36  brass.3
+145  88  49  brass.4
+177 124  61  brass.5
+197 145  71  brass.6
+218 166  93  brass.7
+ 36  21  30  amber.1
+ 57  25  29  amber.2
+ 82  34  32  amber.3
+104  45  32  amber.4
+129  57  34  amber.5
+145  69  38  amber.6
+ 28  20  32  smoke.1
+ 41  25  36  smoke.2
+ 57  32  38  smoke.3
+ 72  39  42  smoke.4
+ 82  41  37  smoke.5
+ 89  45  41  smoke.6
+120  65  42  paper.1
+158  91  47  paper.2
+189 131  67  paper.3
+211 158  90  paper.4
+225 182 115  paper.5
+237 206 138  paper.6
+245 219 158  paper.7
+ 61  56  40  ink.1
+ 82  97  51  ink.2
+124 140  60  ink.3
+177  57  42  ink.4
+121  41  57  ink.5
+103  49  88  ink.6
+160  82 130  ink.7
+154  83  33  ink.8
+220 133  36  ink.9
+ 69  69  69  tint.1
+104 104 104  tint.2
+139 139 139  tint.3
+162 162 162  tint.4
+188 188 188  tint.5
+ 74  32  38  copper.1
+102  39  41  copper.2
+133  52  45  copper.3
+163  68  50  copper.4
+191  89  57  copper.5
+216 114  74  copper.6
+233 142  97  copper.7
+245 170 115  copper.8
+255 193 139  copper.9
+ 64  41  31  oak.1
+ 86  54  37  oak.2
+105  68  45  oak.3
+122  80  52  oak.4
+144  98  63  oak.5
+168 118  78  oak.6
+194 143  97  oak.7
+ 56  30  26  willow.1
+ 79  44  33  willow.2
+105  59  37  willow.3
+134  73  36  willow.4
+166  97  49  willow.5
+195 131  68  willow.6
+229 170  92  willow.7
+246 212 132  willow.8
+ 37  35  52  pewter.1
+ 56  56  73  pewter.2
+ 76  80 101  pewter.3
+ 99 110 131  pewter.4
+129 143 158  pewter.5
+167 181 186  pewter.6
+201 212 207  pewter.7
+239 233 210  pewter.8
+ 77  32  48  honey.1
+121  46  37  honey.2
+158  66  26  honey.3
+198 104  25  honey.4
+233 149  32  honey.5
+248 186  50  honey.6
+255 218  98  honey.7
+255 237 154  honey.8
+255 247 206  honey.9
+113  49  23  crust.1
+145  64  26  crust.2
+178  82  28  crust.3
+202 108  34  crust.4
+225 139  48  crust.5
+241 168  65  crust.6
+251 198 103  crust.7
+255 226 153  crust.8
+165  77  28  crumb.1
+213 138  58  crumb.2
+233 174  92  crumb.3
+249 205 131  crumb.4
+255 228 173  crumb.5

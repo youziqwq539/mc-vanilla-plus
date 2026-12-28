@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>提梁营灯 · 从素模到两种贴图</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ed;color:#243630;font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+header,main,footer{max-width:1180px;width:92%;margin:auto}
+header,.bar,nav,.links,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer{justify-content:space-between;font-size:14px}
+header{padding:16px 0;border-bottom:1px solid #ccd4c8}
+header strong{font-size:17px}header strong:before{content:"";display:inline-block;width:12px;height:12px;margin-right:10px;background:#386253;box-shadow:inset 0 -4px #d39a5d}
+a{color:#265747;text-underline-offset:4px;text-decoration-color:#90a79b}
+a:hover{text-decoration-color:currentColor}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3.2vw,38px);line-height:1.4;letter-spacing:1px}
+h2{font-size:20px}
+.bar{margin:25px 0 18px;justify-content:space-between}
+.bar p,footer{font-size:14px;color:#56685b}
+nav{gap:6px}
+button{cursor:pointer;border:1px solid #ccd4c8;background:#fffdf6;font:inherit;font-size:14px;padding:5px 12px;color:inherit;border-radius:4px}
+button:hover{background:#e3e9df}
+button[aria-pressed=true]{background:#265747;color:#fff;border-color:#265747}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article{background:#fffef9;border-radius:8px;border:1px solid #d9d9c9;overflow:hidden;display:flex;flex-direction:column}
+figure{margin:0;background:#e9e6da;position:relative}
+figure img{width:100%;aspect-ratio:540/580;display:block;object-fit:contain}
+small{position:absolute;left:14px;top:14px;font:15px/1 Consolas,monospace;color:#fff;background:#2d4d43;padding:5px 8px;border-radius:3px}
+article:last-child small{background:#914f35}
+article div{padding:15px 18px 16px;display:flex;flex:1;flex-direction:column}
+article p{color:#46584e;margin:5px 0 14px;flex:1}
+.links{font-size:14px;gap:16px}
+#tip{border-left:3px solid #47775e;background:#e7ede2;margin:17px 0;padding:11px 16px;color:#2d5144}
+footer{border-top:1px solid #ccd4c8;padding:14px 0 24px}
+@media(max-width:930px){section{gap:8px}article div{padding:12px}h2{font-size:18px}small{top:8px;left:8px;font-size:12px}}
+@media(max-width:720px){header{padding:10px 0}.bar{margin:14px 0}section{grid-template-columns:1fr}article{display:grid;grid-template-columns:minmax(120px,40%) 1fr}figure{display:flex;align-items:center}button{padding:5px 10px}.links{gap:8px;font-size:13px}h2{font-size:16px}article p{font-size:13px;margin:4px 0 8px}article div{padding:10px}small{display:none}}
+@media(max-width:360px){article{grid-template-columns:1fr}figure img{height:200px}}
+</style>
+</head>
+<body>
+<header><strong>MC 原版增强</strong><a href="gallery.html">返回参考图册 ↗</a></header>
+<main>
+<div class="bar">
+  <div><h1>提梁营灯</h1><p>同一模型与 UV　·　13 个方块　·　每格 32 像素</p></div>
+  <nav aria-label="切换三张图的观察角度"></nav>
+</div>
+<section>
+  <article>
+    <figure><img data-set="structure" alt="营灯素模" src="../assets/samples/lantern/structure.png"><small>01</small></figure>
+    <div><h2>先看素模</h2><p>提梁内孔宽 4、高 3。灯罩比立柱退后半个单位，檐口向外伸出一个单位。</p>
+    <span class="links"><a href="../assets/samples/lantern/structure.bbmodel" download>素模工程</a><a href="from-zero.md">尺寸与做法</a></span></div>
+  </article>
+  <article>
+    <figure><img data-set="aseprite" alt="青铜菱纹营灯" src="../assets/samples/lantern/aseprite/preview.png"><small>02</small></figure>
+    <div><h2>Aseprite · 青铜菱纹</h2><p>五层源稿分开画铜框、木柄与黄铜、灯纸、扣件和菱纹。大面留给暖色灯纸。</p>
+    <span class="links"><a href="../assets/samples/lantern/aseprite/trail_lamp.aseprite" download>分层稿</a><a href="../assets/samples/lantern/aseprite/trail_lamp.bbmodel" download>回贴工程</a><a href="../assets/samples/lantern/aseprite/trail_lamp.png">PNG</a></span></div>
+  </article>
+  <article>
+    <figure><img data-set="blockbench" alt="赤铜火纹营灯" src="../assets/samples/lantern/blockbench/preview.png"><small>03</small></figure>
+    <div><h2>Blockbench · 赤铜火纹</h2><p>直接在模型纹理上分四层画。铜框包住磨砂灯面，亮色集中在火纹中心。</p>
+    <span class="links"><a href="../assets/samples/lantern/blockbench/trail_lamp.bbmodel" download>四层绘画工程</a><a href="../assets/samples/lantern/blockbench/trail_lamp.png">PNG</a></span></div>
+  </article>
+</section>
+<p id="tip" aria-live="polite">先看提梁和罩沿，再看灯纸图案。两版的配色与纹样是特意做出的变化。</p>
+</main>
+<footer><span>Blockbench 编辑器预览　·　静态模型，未做游戏内发光与交互</span><a href="../assets/samples/lantern/trail_lamp.json" download>共用 Java 模型 JSON ↓</a></footer>
+<script>
+const views = [
+  ['hero','斜视',document.getElementById('tip').textContent],
+  ['front','正面','检查立柱间距与提梁内孔。两版的正面纹样都落在 12 × 14 像素的灯纸上。'],
+  ['back','背面','只有一段短纹留在背面。正面图案和背面各占独立的 UV 区域。'],
+  ['left','左侧','侧视时提梁收成一条窄柱。看顶盖边缘、立柱与灯罩之间的厚度差。'],
+  ['right','右侧','对照另一侧。保留立柱和底座的对齐关系，金属上的短亮边可以改变长度。'],
+  ['top','俯视','检查三层顶盖是否围住通风座。握柄横向落在两根短柱上。'],
+  ['bottom','仰视','检查脚座底面是否填满，较宽的下沿在四周各露出一圈。'],
+  ['reverse','背部斜视','从背部绕到侧面，检查灯纸边缘、金属扣件与底座的接缝。']
+];
+const nav=document.querySelector('nav');
+const imgs=[...document.querySelectorAll('figure img')];
+const initial=imgs.map(img=>img.src);
+function show(i){
+ const [name,,hint]=views[i];
+ imgs.forEach((img,n)=>img.src=i?'../assets/samples/lantern/views/'+img.dataset.set+'-'+name+'.png':initial[n]);
+ [...nav.children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+ document.getElementById('tip').textContent=hint;
+}
+views.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v[1];b.onclick=()=>show(i);nav.append(b)});
+show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.aseprite binary
+*.bbmodel text eol=lf
+*.gpl text eol=lf
+*.tsv text eol=lf
