@@ -1,5 +1,7 @@
 # mc-vanilla-plus
 
+**简体中文** · [English](README.en.md)
+
 用 Codex 从一句描述开始制作 Minecraft 原版增强风格的模型和像素贴图。也可以只重绘现有纹理，保留模型、UV、支点和动作。
 
 **[下载完整技能包](https://github.com/youziqwq539/mc-vanilla-plus/releases/latest) · [从零建模指南](references/from-zero.md) · [查阅 14 类参考](references/gallery.md) · [工具说明](references/tools.md)**
