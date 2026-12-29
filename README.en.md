@@ -8,6 +8,14 @@ Use Codex to turn a short description into a Minecraft model with vanilla-style 
 
 The skill instructions, in-depth guides, and offline gallery are in Simplified Chinese. You can use the English prompts below in Codex.
 
+## Tailor’s stall · In-game texture comparison
+
+Each prop uses the same model, UVs, and 128 × 128 atlas size across all three versions. **A** shows the Blockbench MCP textures currently used in 千城百构. **B** and **C** show repaints made with `mc-vanilla-plus` using Aseprite MCP and Blockbench MCP, respectively.
+
+![In-game views of a two-tier wooden spool rack, a wool hedgehog pincushion, and a scroll embroidery frame from left to right. Rows A, B, and C run from top to bottom.](assets/showcase/market-tailor/compare.png)
+
+## Camp lantern · From model to texture
+
 | Shape and thickness | Aseprite · Bronze with diamonds | Blockbench · Copper with flames |
 |---|---|---|
 | ![Untextured camp lantern showing the open handle and recessed panels](assets/samples/lantern/structure.png) | ![Bronze camp lantern with a diamond pattern](assets/samples/lantern/aseprite/preview.png) | ![Copper camp lantern with a flame pattern](assets/samples/lantern/blockbench/preview.png) |

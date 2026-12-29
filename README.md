@@ -6,6 +6,14 @@
 
 **[下载完整技能包](https://github.com/youziqwq539/mc-vanilla-plus/releases/latest) · [从零建模指南](references/from-zero.md) · [查阅 14 类参考](references/gallery.md) · [工具说明](references/tools.md)**
 
+## 裁缝摊 · 三版贴图实机对比
+
+每件摆件的三版贴图都沿用同一套模型和 UV，图集均为 128 × 128 像素。**A** 是《千城百构》现用的 Blockbench MCP 版。**B** 和 **C** 都使用 `mc-vanilla-plus`，分别用 Aseprite MCP 和 Blockbench MCP 重绘。
+
+![裁缝摊游戏实拍。三列从左到右为双层木制线轴架、羊毛刺猬针插和双柱卷轴绣架，三行从上到下为 A、B、C 版贴图。](assets/showcase/market-tailor/compare.png)
+
+## 提梁营灯 · 从素模到贴图
+
 | 先看轮廓与厚度 | Aseprite · 青铜菱纹 | Blockbench · 赤铜火纹 |
 |---|---|---|
 | ![营灯素模](assets/samples/lantern/structure.png) | ![青铜菱纹营灯](assets/samples/lantern/aseprite/preview.png) | ![赤铜火纹营灯](assets/samples/lantern/blockbench/preview.png) |
