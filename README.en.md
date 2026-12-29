@@ -10,9 +10,9 @@ The skill instructions, in-depth guides, and offline gallery are in Simplified C
 
 ## Tailor’s stall · In-game texture comparison
 
-Each prop uses the same model, UVs, and 128 × 128 atlas size across all three versions. **A** shows the Blockbench MCP textures currently used in 千城百构. **B** and **C** show repaints made with `mc-vanilla-plus` using Aseprite MCP and Blockbench MCP, respectively.
+Each prop uses the same model, UVs, and 128 × 128 atlas size across all three versions. **A** shows the Blockbench MCP textures currently used in *A Thousand Towns*. **B** and **C** show repaints made with `mc-vanilla-plus` using Aseprite MCP and Blockbench MCP, respectively.
 
-![In-game views of a two-tier wooden spool rack, a wool hedgehog pincushion, and a scroll embroidery frame from left to right. Rows A, B, and C run from top to bottom.](assets/showcase/market-tailor/compare.png)
+![In-game views of the Two-Tier Wooden Thread Carousel, Wool Hedgehog Pincushion, and Walnut Embroidery Scroll Frame from left to right. Rows A, B, and C run from top to bottom.](assets/showcase/market-tailor/compare.en.png)
 
 ## Camp lantern · From model to texture
 
