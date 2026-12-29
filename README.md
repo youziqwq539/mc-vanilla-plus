@@ -35,7 +35,7 @@ git clone https://github.com/youziqwq539/mc-vanilla-plus.git .agents/skills/mc-v
 | 想做什么 | 需要准备 |
 |---|---|
 | 让 Codex 在 Blockbench 里建模、排 UV、画贴图或回贴预览 | **Blockbench 桌面版、桥接插件、Codex 端的 Blockbench MCP 服务**。下方示例还需要 Node.js 和 npm。 |
-| 用 Aseprite 联动画贴图 | Aseprite 和 `aseprite-mcp`。若还要在 Blockbench 实时建模或回贴，两边都要准备。 |
+| 用 Aseprite 联动画贴图 | [Aseprite 1.3+](#安装-aseprite-源码自编译版) 和 [aseprite-mcp](#安装-aseprite-mcp)。下方示例需要 Node.js 22.6+。若还要在 Blockbench 实时建模或回贴，两边都要准备。 |
 | 查图册、评审截图、离线检查模型和贴图 | 无需安装编辑器或 MCP。图册用浏览器打开，脚本依赖见[校验](#校验)。 |
 
 ### 配置 Blockbench 联动
@@ -51,6 +51,45 @@ codex mcp add blockbench -- node "/absolute/path/to/blockbench-mcp/dist/index.js
 ```
 
 在 Codex 新对话里试一句「只用 Blockbench MCP 的 `get_status` 检查连接，不改工程」。能读到编辑器状态就表示连通。工具没出现时先检查 Codex 配置，工具能调用却连不上时先检查桌面版、插件和两端端口（默认 `8787`）。详见[排查步骤](references/tools.md#blockbench-联动前置)。
+
+### 安装 Aseprite 源码自编译版
+
+已有可用的 Aseprite 1.3 或更高版本，可以直接[安装 MCP](#安装-aseprite-mcp)。常说的「开源版」指用官方公开的源码自行编译的版本。Aseprite 的[许可协议](https://github.com/aseprite/aseprite/blob/main/EULA.txt)允许个人自用编译，限制向他人分发编译成品。想直接使用官方安装包可选[付费版](https://aseprite.org/buy/)。
+
+1. **下载源码。** [直接下载 v1.3.18.7 完整源码 ZIP](https://github.com/aseprite/aseprite/releases/download/v1.3.18.7/Aseprite-v1.3.18.7-Source.zip)，或在[最新发行页](https://github.com/aseprite/aseprite/releases/latest)的 Assets 中选择 `Aseprite-v…-Source.zip`。跳过 GitHub 自动生成的 `Source code (zip)`，它缺少子模块。解压后打开源码根目录。
+2. **准备编译工具。** 安装 [CMake](https://cmake.org/download/) 和 [Ninja](https://ninja-build.org/)，在终端用 `cmake --version` 和 `ninja --version` 检查。Windows 还需 [Git for Windows](https://gitforwindows.org/) 和 Visual Studio 2022 的「使用 C++ 的桌面开发」及 Windows SDK。macOS 需 Xcode，Linux 按[编译指南](https://github.com/aseprite/aseprite/blob/v1.3.18.7/INSTALL.md)安装对应发行版的依赖。其他版本以压缩包内的 `INSTALL.md` 为准。
+3. **编译并启动一次。** Windows 双击 `build.cmd`，macOS 或 Linux 在源码根目录运行 `bash build.sh`。出现选项时选 `U`（User），按提示选择已有的 Skia 或下载匹配版本。编译完成后按终端输出的路径启动 Aseprite，保留程序旁的 `data` 目录。首次启动会创建扩展需要的配置目录。
+
+### 安装 aseprite-mcp
+
+这里以支持实时绘制和 `preflight` 检查的 [Aseprite AI Artist](https://github.com/with-pebbly/aseprite-ai-artist) 为例。它的 npm 包名是 `@pebbly/aseprite-ai-artist`。已有可用的联动时，直接检查连接，避免重复注册。
+
+1. **准备环境。** 安装带 npm 和 npx 的 [Node.js](https://nodejs.org/en/download) 22.6 或更高版本。可用 `node --version` 和 `npx --version` 检查。下方命令会按需从 npm 获取工具，也可以[直接下载 MCP 包 v0.9.1](https://registry.npmjs.org/@pebbly/aseprite-ai-artist/-/aseprite-ai-artist-0.9.1.tgz)。
+2. **安装编辑器扩展。** 先保存工作并退出 Aseprite。在终端运行以下命令，完成后重新打开 Aseprite，留着窗口。
+
+```sh
+npx "@pebbly/aseprite-ai-artist" install-extension
+```
+
+3. **连接 Codex。** 先预览将写入的配置。
+
+```sh
+npx "@pebbly/aseprite-ai-artist" install codex --dry-run
+```
+
+核对后运行以下命令，把 MCP 服务注册到用户的 `~/.codex/config.toml`。
+
+```sh
+npx "@pebbly/aseprite-ai-artist" install codex
+```
+
+4. **验证连接。** 重启 Codex，在 Aseprite 里打开一张测试图，然后运行诊断。
+
+```sh
+npx "@pebbly/aseprite-ai-artist" doctor
+```
+
+在 Codex 新对话里输入「只调用 Aseprite 的 `preflight` 检查当前连接，不切换模式，不修改图片」。实时模式返回 `ready: true` 即可开始。工具没出现时检查 Codex 的 MCP 配置，扩展没连上时检查 Aseprite 是否已重启并启用扩展。便携版或自定义目录可查[上游安装与排错指南](https://github.com/with-pebbly/aseprite-ai-artist/blob/main/docs/INSTALL.md)。
 
 ## 在 Codex 里试一次
 

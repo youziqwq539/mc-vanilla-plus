@@ -58,10 +58,12 @@
 
 ### Aseprite 和 MCP 分开检查
 
+下载和安装步骤见 [Aseprite 源码自编译版](../README.md#安装-aseprite-源码自编译版)和 [aseprite-mcp](../README.md#安装-aseprite-mcp)。英文版见 [Build Aseprite from source](../README.en.md#build-aseprite-from-source) 和 [Install aseprite-mcp](../README.en.md#install-aseprite-mcp)。示例采用 `@pebbly/aseprite-ai-artist`。按实际工具能力判断连接，服务名可能是 `aseprite-ai-artist` 或 `aseprite`。已配置其他兼容实现时沿用它的检查方法。
+
 1. 先查本机是否已有可用的 Aseprite 可执行文件。检查当前会话有没有 `aseprite-mcp` 工具，能否运行只读的连接检查（如 `preflight`）。工具没显示时先核对是否只是本会话未启用。只检查本次工作需要的范围。
 2. **确认没装 aseprite-mcp 时主动提醒**。下面是可直接用的问法。已装编辑器时去掉重复安装的建议，说明只缺 MCP。已明确选 Blockbench 时无需为此中断绘制。
 
-   > 使用 Aseprite 联动画贴图需要准备 Aseprite 的开源版本和 aseprite-mcp 本身。已有可用的 Aseprite 可以沿用。你希望我自动下载缺少的组件，还是给你手动安装步骤，或者这次改用 Blockbench 画？
+   > 使用 Aseprite 联动画贴图需要准备 Aseprite 和 aseprite-mcp。可以用官方源码自行编译，也可以沿用已安装的编辑器。你希望我自动下载缺少的组件，还是给你手动安装步骤，或者这次改用 Blockbench 画？
 
 3. **自动下载由用户决定**。先说明缺哪一项、准备从哪里取得哪个构建、保存位置和是否还需安装扩展。核实具体版本与许可。选择 Aseprite、选择两种都试、没有回复或同意下载，均不等于同意安装和改配置。没有明确的下载授权不下载，拒绝或暂不决定时保留已完成的工作。装好后再检查能否连接。
 4. **已经安装但连接失败**时报告真实状态。实时桥接可用而扩展未连接，先核对编辑器是否启动和对应扩展是否启用。后台模式找不到程序，核对实际路径及服务配置。按连接工具的指示处理，未就绪时停止对该会话的写入。不要靠改模式、重装或换工具绕过用户的选择。用户可决定修复连接、采用已安装的 Aseprite 批处理或改用 Blockbench。两种都试时仍可完成可用的一边。

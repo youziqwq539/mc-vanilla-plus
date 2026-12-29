@@ -39,7 +39,7 @@ The skill package does not include editors or MCP servers. Install only what you
 | Task | What you need |
 |---|---|
 | Let Codex model, edit UVs, paint, or preview textures in Blockbench | **Blockbench desktop, a bridge plugin, and a Blockbench MCP server configured in Codex.** The example below also needs Node.js and npm. |
-| Paint through the Aseprite integration | Aseprite and `aseprite-mcp`. Set up both integrations if Codex will also model or preview textures in Blockbench. |
+| Paint through the Aseprite integration | [Aseprite 1.3+](#build-aseprite-from-source) and [aseprite-mcp](#install-aseprite-mcp). The example below requires Node.js 22.6+. Set up both integrations if Codex will also model or preview textures in Blockbench. |
 | Browse the gallery, review screenshots, or check model and texture files offline | No editor or MCP server required. Open the gallery in a browser. See [Validation](#validation) for script dependencies. |
 
 ### Connect Blockbench to Codex
@@ -55,6 +55,45 @@ codex mcp add blockbench -- node "/absolute/path/to/blockbench-mcp/dist/index.js
 ```
 
 In a new Codex chat, try “Check the Blockbench MCP connection using only `get_status`. Leave the project unchanged.” If you see the editor state, the connection works. If the tool is missing, check the Codex configuration. If the tool runs but cannot connect, check that Blockbench is open, the plugin is running, and both sides use the same port (default `8787`). See the [troubleshooting guide](references/tools.md#blockbench-联动前置).
+
+### Build Aseprite from source
+
+If you already have Aseprite 1.3 or later, skip to [MCP setup](#install-aseprite-mcp). Aseprite publishes its source code under a [license](https://github.com/aseprite/aseprite/blob/main/EULA.txt) that permits personal builds and restricts redistribution. You can also [buy the official prebuilt version](https://aseprite.org/buy/).
+
+1. **Download the source.** Get the [complete v1.3.18.7 source ZIP](https://github.com/aseprite/aseprite/releases/download/v1.3.18.7/Aseprite-v1.3.18.7-Source.zip) or choose `Aseprite-v…-Source.zip` under **Assets** on the [latest release page](https://github.com/aseprite/aseprite/releases/latest). Skip GitHub's automatic `Source code (zip)` archive, which omits submodules. Extract the archive and open the source directory.
+2. **Install the build tools.** Install [CMake](https://cmake.org/download/) and [Ninja](https://ninja-build.org/). Check both with `cmake --version` and `ninja --version`. On Windows, also install [Git for Windows](https://gitforwindows.org/) and the Visual Studio 2022 **Desktop development with C++** workload with the Windows SDK. On macOS, install Xcode. On Linux, use the dependency list for your distribution in the [build guide](https://github.com/aseprite/aseprite/blob/v1.3.18.7/INSTALL.md). For other versions, follow the archive's `INSTALL.md`.
+3. **Build and launch once.** On Windows, double-click `build.cmd`. On macOS or Linux, run `bash build.sh` from the source directory. Choose `U` (User) when prompted and select an existing Skia build or let the script download a matching one. Launch Aseprite from the path printed at the end of the build. Keep the adjacent `data` folder in place. The first launch creates the configuration directory the extension needs.
+
+### Install aseprite-mcp
+
+This example uses [Aseprite AI Artist](https://github.com/with-pebbly/aseprite-ai-artist) for live painting and the `preflight` connection check. Its npm package is `@pebbly/aseprite-ai-artist`. If you already have a working integration, skip to the connection check to avoid registering the same server twice.
+
+1. **Check the runtime.** Install [Node.js](https://nodejs.org/en/download) 22.6 or later with npm and npx. Check with `node --version` and `npx --version`. The commands below fetch the package from npm as needed. A [direct download of MCP package v0.9.1](https://registry.npmjs.org/@pebbly/aseprite-ai-artist/-/aseprite-ai-artist-0.9.1.tgz) is also available.
+2. **Install the editor extension.** Save your work and quit Aseprite. Run the following command in a terminal, then reopen Aseprite and leave it running.
+
+```sh
+npx "@pebbly/aseprite-ai-artist" install-extension
+```
+
+3. **Connect Codex.** Preview the proposed configuration first.
+
+```sh
+npx "@pebbly/aseprite-ai-artist" install codex --dry-run
+```
+
+After reviewing the changes, run the following command to register the MCP server in your user-level `~/.codex/config.toml`.
+
+```sh
+npx "@pebbly/aseprite-ai-artist" install codex
+```
+
+4. **Check the connection.** Restart Codex, open a test image in Aseprite, and run the diagnostic command.
+
+```sh
+npx "@pebbly/aseprite-ai-artist" doctor
+```
+
+In a new Codex chat, try “Call only Aseprite's `preflight` to check the connection. Keep the current mode and leave the image unchanged.” A live session reporting `ready: true` is ready to paint. If the tool is missing, check the MCP configuration in Codex. If the extension is disconnected, check that you have restarted Aseprite and enabled the extension. See the [upstream setup and troubleshooting guide](https://github.com/with-pebbly/aseprite-ai-artist/blob/main/docs/INSTALL.md) for portable installations and custom paths.
 
 ## Try it in Codex
 

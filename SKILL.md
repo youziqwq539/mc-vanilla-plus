@@ -3,7 +3,7 @@ name: mc-vanilla-plus
 description: 从零设计、建模、贴图或评审 Minecraft 原版增强风格的像素美术。遇到“从0做模型”“只有一句描述或参考图”“新建 .bbmodel”“模型不动只换贴图”“太平、太碎、太重复”“成套换材质”“按草药摊效果”时使用。覆盖 16×/32× 图标、可平铺方块、家具、料理、植物、工具装备与工作台。支持用 Aseprite 或 Blockbench 绘制贴图。纯玩法、构建排错和普通图片像素化不适用。
 license: MIT（技能代码、文档和原创样稿）。收藏图见 references/collection/NOTICE.md
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # MC 原版增强像素美术
@@ -29,7 +29,7 @@ metadata:
 
 > 这次贴图想用 Aseprite 分层绘制，还是用 Blockbench 直接在模型或纹理画布上画？也可以两种都试，保留两份结果。
 
-选 Aseprite 时分别检查编辑器和 `aseprite-mcp`。确认缺少 MCP 时，主动提醒安装 **Aseprite 的开源版本和 aseprite-mcp 本身**，已有可用编辑器时只需补缺项。明确问用户是否要自动下载，得到同意前不下载、不安装。未连接、路径错误和未安装分开处理。选 Blockbench 时先按上节确认联动可用，无需安装 Aseprite。两种都试时共用一份造型与 UV，分开绘制和保存。按[工具选择与安装提醒](references/tools.md#贴图工具选择与安装提醒)执行。
+选 Aseprite 时分别检查编辑器和 `aseprite-mcp`。确认缺少 MCP 时，主动提醒用户准备 [Aseprite 源码自编译版](README.md#安装-aseprite-源码自编译版)和 [aseprite-mcp](README.md#安装-aseprite-mcp)，已有可用编辑器时只需补缺项。明确问用户是否要自动下载，得到同意前不下载、不安装。未连接、路径错误和未安装分开处理。选 Blockbench 时先按上节确认联动可用，无需安装 Aseprite。两种都试时共用一份造型与 UV，分开绘制和保存。按[工具选择与安装提醒](references/tools.md#贴图工具选择与安装提醒)执行。
 
 ## 开工先确定三件事
 
