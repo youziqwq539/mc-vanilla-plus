@@ -28,6 +28,30 @@
 git clone https://github.com/youziqwq539/mc-vanilla-plus.git .agents/skills/mc-vanilla-plus
 ```
 
+## 使用前需要装什么
+
+技能包不含编辑器或 MCP 服务。按实际任务准备即可。
+
+| 想做什么 | 需要准备 |
+|---|---|
+| 让 Codex 在 Blockbench 里建模、排 UV、画贴图或回贴预览 | **Blockbench 桌面版、桥接插件、Codex 端的 Blockbench MCP 服务**。下方示例还需要 Node.js 和 npm。 |
+| 用 Aseprite 联动画贴图 | Aseprite 和 `aseprite-mcp`。若还要在 Blockbench 实时建模或回贴，两边都要准备。 |
+| 查图册、评审截图、离线检查模型和贴图 | 无需安装编辑器或 MCP。图册用浏览器打开，脚本依赖见[校验](#校验)。 |
+
+### 配置 Blockbench 联动
+
+以下以 [sosadly/blockbench-mcp](https://github.com/sosadly/blockbench-mcp#installation) 为例。已有能用的集成可以沿用。
+
+1. 安装 [Blockbench 桌面版](https://github.com/JannisX11/blockbench/releases)（4.8 或更高版本）和带 npm 的 [Node.js](https://nodejs.org/en/download)（18 或更高版本，建议使用当前 LTS）。网页版无法加载这个桥接插件。
+2. 下载并解压上述 MCP 项目的源码，进入含 `package.json` 的目录，依次运行 `npm install` 和 `npm run build`。在 Blockbench 的「文件 → 插件 → 从文件加载插件」中选择同目录下的 `plugin/blockbench_mcp.js`。首次加载时检查插件为本机连接申请的网络权限。确认服务已启动，保持桌面版运行。
+3. 在 [Codex MCP 设置](https://developers.openai.com/codex/mcp/)中添加名为 `blockbench` 的本地 stdio 服务，命令填 `node`，参数填生成的 `dist/index.js` 的绝对路径。使用 Codex CLI 时也可以替换下方示例路径后执行一次。
+
+```sh
+codex mcp add blockbench -- node "/absolute/path/to/blockbench-mcp/dist/index.js"
+```
+
+在 Codex 新对话里试一句「只用 Blockbench MCP 的 `get_status` 检查连接，不改工程」。能读到编辑器状态就表示连通。工具没出现时先检查 Codex 配置，工具能调用却连不上时先检查桌面版、插件和两端端口（默认 `8787`）。详见[排查步骤](references/tools.md#blockbench-联动前置)。
+
 ## 在 Codex 里试一次
 
 在新对话中输入 `$mc-vanilla-plus`，再说明物件、用途和想保留的部分。已有项目时，技能优先沿用同类资源的尺寸与风格。
@@ -44,7 +68,7 @@ git clone https://github.com/youziqwq539/mc-vanilla-plus.git .agents/skills/mc-v
 
 > $mc-vanilla-plus 看这张 16×16 木板贴图和 3×3 平铺。找出太平、太碎或有复制感的地方，先别改文件。
 
-需要绘制时，技能会先询问选用 Aseprite、Blockbench，还是两种都试。选 Blockbench 可以直接画。选择 Aseprite 联动时会分别检查编辑器和 MCP，自动下载由用户决定。实际可用功能取决于本机环境。
+需要绘制时，技能会先询问选用 Aseprite、Blockbench，还是两种都试。缺少前置时会列出缺项，询问是否自动下载。你也可以选择手动安装或先做离线工作。只有你明确授权后，才会下载、安装或修改配置。
 
 ## 离线工具与示例
 

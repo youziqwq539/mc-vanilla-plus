@@ -32,6 +32,30 @@ To install with Git for a single project, run this command from the project root
 git clone https://github.com/youziqwq539/mc-vanilla-plus.git .agents/skills/mc-vanilla-plus
 ```
 
+## Prerequisites
+
+The skill package does not include editors or MCP servers. Install only what you need for your workflow.
+
+| Task | What you need |
+|---|---|
+| Let Codex model, edit UVs, paint, or preview textures in Blockbench | **Blockbench desktop, a bridge plugin, and a Blockbench MCP server configured in Codex.** The example below also needs Node.js and npm. |
+| Paint through the Aseprite integration | Aseprite and `aseprite-mcp`. Set up both integrations if Codex will also model or preview textures in Blockbench. |
+| Browse the gallery, review screenshots, or check model and texture files offline | No editor or MCP server required. Open the gallery in a browser. See [Validation](#validation) for script dependencies. |
+
+### Connect Blockbench to Codex
+
+This example uses [sosadly/blockbench-mcp](https://github.com/sosadly/blockbench-mcp#installation). If you already have a working integration, keep it.
+
+1. Install [Blockbench desktop](https://github.com/JannisX11/blockbench/releases) version 4.8 or later and [Node.js](https://nodejs.org/en/download) version 18 or later with npm. We recommend the current LTS release of Node.js. The web editor cannot run this bridge.
+2. Download and extract the MCP project's source code. In the directory containing `package.json`, run `npm install` followed by `npm run build`. In Blockbench, choose **File → Plugins → Load Plugin from File** and select `plugin/blockbench_mcp.js` from that directory. On first load, review the network permission the bridge requests for its local connection. Confirm the service has started and leave Blockbench open.
+3. In [Codex MCP settings](https://developers.openai.com/codex/mcp/), add a local stdio server named `blockbench`. Set the command to `node` and pass the absolute path to the built `dist/index.js` as its argument. If you use the Codex CLI, you can register the server by running the following command once with your actual path.
+
+```sh
+codex mcp add blockbench -- node "/absolute/path/to/blockbench-mcp/dist/index.js"
+```
+
+In a new Codex chat, try “Check the Blockbench MCP connection using only `get_status`. Leave the project unchanged.” If you see the editor state, the connection works. If the tool is missing, check the Codex configuration. If the tool runs but cannot connect, check that Blockbench is open, the plugin is running, and both sides use the same port (default `8787`). See the [troubleshooting guide](references/tools.md#blockbench-联动前置).
+
 ## Try it in Codex
 
 Start a new chat with `$mc-vanilla-plus`. Describe the object, how you plan to use it, and what should stay unchanged. In an existing project, the skill follows the scale and style of similar assets.
@@ -48,7 +72,7 @@ Start a new chat with `$mc-vanilla-plus`. Describe the object, how you plan to u
 
 > $mc-vanilla-plus Review this 16×16 plank texture and its 3×3 tiled preview. Point out areas that look flat, noisy, or repetitive. Leave the files unchanged.
 
-Before painting, the skill asks whether you want to use Aseprite, Blockbench, or both. You can paint directly in Blockbench. If you choose Aseprite, the skill checks for the editor and the Aseprite MCP server separately. You decide whether to download any missing tools. Available features depend on your local setup.
+Before painting, the skill asks whether you want to use Aseprite, Blockbench, or both. If a component is missing, the skill identifies it and asks whether to download it. You can also choose manual setup or continue with offline work. Downloads, installation, and configuration changes each require your permission.
 
 ## Offline tools and examples
 
