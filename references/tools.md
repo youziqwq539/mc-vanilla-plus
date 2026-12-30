@@ -42,18 +42,18 @@ python -B scripts/catalog.py --find 轮廓 图标 --limit 5
 
 第一次需要实时控制 Blockbench 时先确认连接。只做素模、排 UV、把外部 PNG 回贴或查看实时预览也适用。只查阅图册、评审现成截图、读写本地文件或运行校验脚本时无需启动 MCP。
 
-以 [sosadly/blockbench-mcp](https://github.com/sosadly/blockbench-mcp#installation) 为例，Codex 通过 Node.js 启动 MCP 服务，服务再连接桌面版内的桥接插件。按[手动安装步骤](../README.md#配置-blockbench-联动)准备。已有其他兼容实现时沿用其工具和连接方式。
+使用 [jasonjgardner/blockbench-mcp-plugin](https://github.com/jasonjgardner/blockbench-mcp-plugin) 时，在 Blockbench 桌面版中从 URL 加载 [mcp.js](https://jasonjgardner.github.io/blockbench-mcp-plugin/mcp.js)，再让 Codex 通过 HTTP 连接插件。按[手动安装步骤](../README.md#配置-blockbench-联动)准备。已有其他兼容实现时沿用其工具和连接方式。
 
 | 只读检查结果 | 下一步 |
 |---|---|
-| `get_status` 或同等工具返回编辑器状态 | 连接可用。`has_project: false` 只表示当前没有打开工程。核对目标工程和格式后再写入。 |
-| 找不到工具 | 查看当前会话是否启用该服务。用 Codex 的 MCP 设置或 `codex mcp list` 核对注册情况、启动命令、Node.js 和 `dist/index.js` 的实际路径。配置存在时先排查启动失败或会话未刷新。 |
-| 工具存在，但连接被拒绝或超时 | 先看桌面版是否正在运行，插件是否加载、已获所需权限并启动服务。核对插件端口与 `BLOCKBENCH_MCP_PORT`，此实现默认使用本机 `127.0.0.1:8787`。按需检查本地 `/ping`，再从 Codex 重试 `get_status`。 |
+| [`get_capabilities`](https://jasonjgardner.github.io/blockbench-mcp-plugin/tools.html#tool-get_capabilities) 返回版本和环境信息 | 连接可用。未打开工程也能检查。写入前再核对目标工程、模式与格式。 |
+| 找不到工具 | 用 Codex 的 MCP 设置或 `codex mcp list` 核对服务是否已注册、启用及当前会话是否已刷新。若已配置其他实现，先查实际可用的只读工具，避免重复安装。 |
+| 工具存在，但连接被拒绝或超时 | 确认桌面版正在运行且插件已启用。在「设置 → 常规」核对 `MCP Server Port` 和 `MCP Server Endpoint`，与 Codex 的服务地址保持一致。默认地址为 `http://localhost:3000/bb-mcp`。重连后再做只读检查。 |
 | 确认组件缺失 | 只列缺项、对应来源、下载位置和还需做的安装或配置。询问用户是否自动下载，提供手动步骤和可行的离线选项。 |
 
 例如，确认只有桌面版时可以这样问。
 
-> 已找到 Blockbench 桌面版。要让我在里面建模或画贴图，还需要桥接插件和 Codex 端的 Blockbench MCP 服务。你想让我下载缺少的组件、给你手动安装步骤，还是这次先离线处理文件？
+> 已找到 Blockbench 桌面版。要让我在里面建模或画贴图，还需要加载 Blockbench MCP 插件并在 Codex 配置连接。你想让我下载插件、给你手动安装步骤，还是这次先离线处理文件？
 
 无法确认安装状态时，说明尚未查明的部分。用户选定工具后仍需明确同意才能自动下载。仅获下载许可时不安装依赖、加载插件或改 Codex 配置。用户已明确授权安装配置时按范围执行，完成后再做只读检查。用户暂不安装时，继续分析尺寸和结构，或按约定使用已有的离线流程。明确要求实时操作时保留该要求，说明尚未连通和哪些预览未能验证。不要未经同意改用其他绘图工具。
 

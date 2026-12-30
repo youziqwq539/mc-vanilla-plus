@@ -3,7 +3,7 @@ name: mc-vanilla-plus
 description: 从零设计、建模、贴图或评审 Minecraft 原版增强风格的像素美术。从参考图拆解画法，用在新物件上并对照返修。遇到“从0做模型”“只有一句描述或参考图”“新建 .bbmodel”“模型不动只换贴图”“太平、太碎、太重复”“成套换材质”“按草药摊效果”时使用。覆盖 16×/32× 图标、可平铺方块、家具、料理、植物、工具装备与工作台。支持用 Aseprite 或 Blockbench 绘制贴图。纯玩法、构建排错和普通图片像素化不适用。
 license: MIT（技能代码、文档和原创样稿）。收藏图见 references/collection/NOTICE.md
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # MC 原版增强像素美术
@@ -20,8 +20,8 @@ metadata:
 
 **要实时操作 Blockbench，先检查连接。** 包括只搭素模、排 UV、画贴图、回贴和预览。即使选了 Aseprite 画贴图，建模或回贴用到 Blockbench 时也要检查。只看图、检查文件或离线生成 `.bbmodel` 时跳过。
 
-1. 先用 `get_status` 或等效只读工具确认连接。工具不可见时核对当前会话的 MCP 配置。连接失败时分别检查桌面版是否运行、桥接插件是否启用、MCP 服务和端口是否匹配。不能仅凭连接报错判定未安装。
-2. **确认缺项时主动提醒用户**，说清缺少的是 Blockbench 桌面版、桥接插件还是 Codex 端的 Blockbench MCP 服务及其运行环境。提供[安装、重连和离线选项](references/tools.md#blockbench-联动前置)。由用户决定是否自动下载，安装和修改配置也须在授权范围内。连接未恢复前暂停实时操作，继续能独立完成的工作。
+1. 使用 [jasonjgardner/blockbench-mcp-plugin](https://github.com/jasonjgardner/blockbench-mcp-plugin) 时先调用 `get_capabilities` 确认连接。已有其他集成时用其等效只读工具。工具不可见时核对当前会话的 MCP 配置。连接失败时分别检查桌面版是否运行、插件是否启用、服务地址中的端口和路径是否匹配。不能仅凭连接报错判定未安装。
+2. **确认缺项时主动提醒用户**，说清缺少的是 Blockbench 桌面版、MCP 插件还是 Codex 中的连接配置。提供[安装、重连和离线选项](references/tools.md#blockbench-联动前置)。由用户决定是否自动下载，安装和修改配置也须在授权范围内。连接未恢复前暂停实时操作，继续能独立完成的工作。
 
 ## 画贴图前主动问用户
 

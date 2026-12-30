@@ -53,23 +53,23 @@ git clone https://github.com/youziqwq539/mc-vanilla-plus.git .agents/skills/mc-v
 
 | 想做什么 | 需要准备 |
 |---|---|
-| 让 Codex 在 Blockbench 里建模、排 UV、画贴图或回贴预览 | **Blockbench 桌面版、桥接插件、Codex 端的 Blockbench MCP 服务**。下方示例还需要 Node.js 和 npm。 |
+| 让 Codex 在 Blockbench 里建模、排 UV、画贴图或回贴预览 | [Blockbench 桌面版和 MCP 插件](#配置-blockbench-联动)，在 Codex 中配置插件的 HTTP 地址。 |
 | 用 Aseprite 联动画贴图 | [Aseprite 1.3+](#安装-aseprite-源码自编译版) 和 [aseprite-mcp](#安装-aseprite-mcp)。下方示例需要 Node.js 22.6+。若还要在 Blockbench 实时建模或回贴，两边都要准备。 |
 | 查图册、评审截图、离线检查模型和贴图 | 无需安装编辑器或 MCP。图册用浏览器打开，脚本依赖见[校验](#校验)。 |
 
 ### 配置 Blockbench 联动
 
-以下以 [sosadly/blockbench-mcp](https://github.com/sosadly/blockbench-mcp#installation) 为例。已有能用的集成可以沿用。
+使用 [jasonjgardner/blockbench-mcp-plugin](https://github.com/jasonjgardner/blockbench-mcp-plugin) 时，MCP 服务由 Blockbench 桌面插件直接提供。已有可用的联动可以沿用。
 
-1. 安装 [Blockbench 桌面版](https://github.com/JannisX11/blockbench/releases)（4.8 或更高版本）和带 npm 的 [Node.js](https://nodejs.org/en/download)（18 或更高版本，建议使用当前 LTS）。网页版无法加载这个桥接插件。
-2. 下载并解压上述 MCP 项目的源码，进入含 `package.json` 的目录，依次运行 `npm install` 和 `npm run build`。在 Blockbench 的「文件 → 插件 → 从文件加载插件」中选择同目录下的 `plugin/blockbench_mcp.js`。首次加载时检查插件为本机连接申请的网络权限。确认服务已启动，保持桌面版运行。
-3. 在 [Codex MCP 设置](https://developers.openai.com/codex/mcp/)中添加名为 `blockbench` 的本地 stdio 服务，命令填 `node`，参数填生成的 `dist/index.js` 的绝对路径。使用 Codex CLI 时也可以替换下方示例路径后执行一次。
+1. 打开 [Blockbench 桌面版](https://github.com/JannisX11/blockbench/releases)，在「文件 → 插件 → 从 URL 加载插件」中粘贴 [`https://jasonjgardner.github.io/blockbench-mcp-plugin/mcp.js`](https://jasonjgardner.github.io/blockbench-mcp-plugin/mcp.js)。启用插件并保持 Blockbench 运行。
+2. 在「设置 → 常规」查看 `MCP Server Port` 和 `MCP Server Endpoint`。默认连接地址为 `http://localhost:3000/bb-mcp`。
+3. 在 [Codex MCP 设置](https://developers.openai.com/codex/mcp/)中添加名为 `blockbench` 的 HTTP 服务，填写上一步的连接地址。使用 Codex CLI 时也可以运行以下命令。若已有同名配置，先核对现有设置，避免重复添加。
 
 ```sh
-codex mcp add blockbench -- node "/absolute/path/to/blockbench-mcp/dist/index.js"
+codex mcp add blockbench --url http://localhost:3000/bb-mcp
 ```
 
-在 Codex 新对话里试一句「只用 Blockbench MCP 的 `get_status` 检查连接，不改工程」。能读到编辑器状态就表示连通。工具没出现时先检查 Codex 配置，工具能调用却连不上时先检查桌面版、插件和两端端口（默认 `8787`）。详见[排查步骤](references/tools.md#blockbench-联动前置)。
+在 Codex 新对话里试一句「只调用 Blockbench MCP 的 [`get_capabilities`](https://jasonjgardner.github.io/blockbench-mcp-plugin/tools.html#tool-get_capabilities) 检查连接，不改工程」。能读到版本信息就表示连通，未打开工程也可以检查。若无法连接，见[排查步骤](references/tools.md#blockbench-联动前置)。
 
 ### 安装 Aseprite 源码自编译版
 

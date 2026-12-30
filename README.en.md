@@ -57,23 +57,23 @@ The skill package does not include editors or MCP servers. Install only what you
 
 | Task | What you need |
 |---|---|
-| Let Codex model, edit UVs, paint, or preview textures in Blockbench | **Blockbench desktop, a bridge plugin, and a Blockbench MCP server configured in Codex.** The example below also needs Node.js and npm. |
+| Let Codex model, edit UVs, paint, or preview textures in Blockbench | [Blockbench desktop and its MCP plugin](#connect-blockbench-to-codex), with the plugin’s HTTP server URL configured in Codex. |
 | Paint through the Aseprite integration | [Aseprite 1.3+](#build-aseprite-from-source) and [aseprite-mcp](#install-aseprite-mcp). The example below requires Node.js 22.6+. Set up both integrations if Codex will also model or preview textures in Blockbench. |
 | Browse the gallery, review screenshots, or check model and texture files offline | No editor or MCP server required. Open the gallery in a browser. See [Validation](#validation) for script dependencies. |
 
 ### Connect Blockbench to Codex
 
-This example uses [sosadly/blockbench-mcp](https://github.com/sosadly/blockbench-mcp#installation). If you already have a working integration, keep it.
+The [jasonjgardner/blockbench-mcp-plugin](https://github.com/jasonjgardner/blockbench-mcp-plugin) desktop plugin runs the MCP server inside Blockbench. If you already have a working integration, you can keep it.
 
-1. Install [Blockbench desktop](https://github.com/JannisX11/blockbench/releases) version 4.8 or later and [Node.js](https://nodejs.org/en/download) version 18 or later with npm. We recommend the current LTS release of Node.js. The web editor cannot run this bridge.
-2. Download and extract the MCP project's source code. In the directory containing `package.json`, run `npm install` followed by `npm run build`. In Blockbench, choose **File → Plugins → Load Plugin from File** and select `plugin/blockbench_mcp.js` from that directory. On first load, review the network permission the bridge requests for its local connection. Confirm the service has started and leave Blockbench open.
-3. In [Codex MCP settings](https://developers.openai.com/codex/mcp/), add a local stdio server named `blockbench`. Set the command to `node` and pass the absolute path to the built `dist/index.js` as its argument. If you use the Codex CLI, you can register the server by running the following command once with your actual path.
+1. Open [Blockbench desktop](https://github.com/JannisX11/blockbench/releases). Choose **File → Plugins → Load Plugin from URL** and paste [`https://jasonjgardner.github.io/blockbench-mcp-plugin/mcp.js`](https://jasonjgardner.github.io/blockbench-mcp-plugin/mcp.js). Enable the plugin and leave Blockbench running.
+2. Under **Settings → General**, check **MCP Server Port** and **MCP Server Endpoint**. The default server URL is `http://localhost:3000/bb-mcp`.
+3. In [Codex MCP settings](https://developers.openai.com/codex/mcp/), add an HTTP server named `blockbench` using the server URL from step 2. You can also run the following command in the Codex CLI. If a server with this name already exists, check its settings first.
 
 ```sh
-codex mcp add blockbench -- node "/absolute/path/to/blockbench-mcp/dist/index.js"
+codex mcp add blockbench --url http://localhost:3000/bb-mcp
 ```
 
-In a new Codex chat, try “Check the Blockbench MCP connection using only `get_status`. Leave the project unchanged.” If you see the editor state, the connection works. If the tool is missing, check the Codex configuration. If the tool runs but cannot connect, check that Blockbench is open, the plugin is running, and both sides use the same port (default `8787`). See the [troubleshooting guide](references/tools.md#blockbench-联动前置).
+In a new Codex chat, try “Check the Blockbench MCP connection using only [`get_capabilities`](https://jasonjgardner.github.io/blockbench-mcp-plugin/tools.html#tool-get_capabilities). Leave the project unchanged.” A response with version information confirms the connection, even if no project is open. See the [troubleshooting guide](references/tools.md#blockbench-联动前置) if the check fails.
 
 ### Build Aseprite from source
 
