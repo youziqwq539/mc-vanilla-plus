@@ -35,7 +35,7 @@ footer{margin-top:25px;border-top:1px solid #cdbba4;padding-top:15px;font-size:1
 <article><div id="metal"></div><b>红铜 · 跨面接续</b><small>壶腹两块相邻的取色区，亮部逐渐收窄。</small></article>
 </section>
 <h2 id="repair">只动色块，给木面加厚度</h2>
-<p>四块 8 × 6 的试片共用橡木第 2–4 色。看右侧两块如何保留下沿的接缝，错开上沿和木纹。</p>
+<p>四块 8 × 6 的试片共用橡木第 2–4 色。看右侧两块如何保留下沿的接缝，错开上沿和木纹。<a href="gallery.html#wood">和长椅原图一起看 ↗</a></p>
 <section id="examples"></section>
 <details id="tile" class="trial">
 <summary>在本机检查图标原大与 3 × 3 平铺</summary>
@@ -52,16 +52,10 @@ footer{margin-top:25px;border-top:1px solid #cdbba4;padding-top:15px;font-size:1
 <aside><span id="result"><i id="chip"></i><output id="choice"></output></span><span id="status" role="status">色号从 1 开始</span></aside>
 <main></main>
 <footer>图例按整数倍放大了原稿中的取色区，实际形状取决于 UV。查看可编辑样稿　<a href="../assets/samples/cabinet.aseprite">木柜</a>　<a href="../assets/samples/bottles.aseprite">药瓶</a>　<a href="../assets/samples/still.aseprite">蒸馏器</a></footer>
+<script src="swatches.js"></script>
 <script>
-const colors={"walnut":["#28191F","#372023","#452526","#552E29","#67382C","#784530","#91583B"],"cherry":["#391D20","#512021","#692A23","#823A29","#9B492E","#AD5A33","#C57846"],"brass":["#44232A","#5D3022","#744024","#915831","#B17C3D","#C59147","#DAA65D"],"amber":["#24151E","#39191D","#522220","#682D20","#813922","#914526"],"smoke":["#1C1420","#291924","#392026","#48272A","#522925","#592D29"],"paper":["#78412A","#9E5B2F","#BD8343","#D39E5A","#E1B673","#EDCE8A","#F5DB9E"],"ink":["#3D3828","#526133","#7C8C3C","#B1392A","#792939","#673158","#A05282","#9A5321","#DC8524"],"tint":["#454545","#686868","#8B8B8B","#A2A2A2","#BCBCBC"],"copper":["#4A2026","#662729","#85342D","#A34432","#BF5939","#D8724A","#E98E61","#F5AA73","#FFC18B"],"oak":["#40291F","#563625","#69442D","#7A5034","#90623F","#A8764E","#C28F61"],"willow":["#381E1A","#4F2C21","#693B25","#864924","#A66131","#C38344","#E5AA5C","#F6D484"],"pewter":["#252334","#383849","#4C5065","#636E83","#818F9E","#A7B5BA","#C9D4CF","#EFE9D2"],"honey":["#4D2030","#792E25","#9E421A","#C66819","#E99520","#F8BA32","#FFDA62","#FFED9A","#FFF7CE"],"crust":["#713117","#91401A","#B2521C","#CA6C22","#E18B30","#F1A841","#FBC667","#FFE299"],"crumb":["#A54D1C","#D58A3A","#E9AE5C","#F9CD83","#FFE4AD"]}
 const names=['深木框','红棕木','旧黄铜','琥珀玻璃','深玻璃塞','纸签','草药墨色','液体灰度','红铜','浅橡木','柳条','冷灰金属','蜜黄釉','面包皮','面包芯']
 const id=x=>document.getElementById(x)
-const exercises=[
-  ['平铺底色',['33333333','33333333','33333333','33333333','33333333','33333333']],
-  ['亮点分散',['33333333','34333433','33343333','34333433','33333333','33333333']],
-  ['试稿 A · 窄接缝',['34444333','33333333','33222333','33333223','33333333','22222222']],
-  ['试稿 B · 错开纹带',['33334443','33333333','32233333','33323333','33333333','22222222']]
-]
 for (const [title,rows] of exercises) {
   const card=document.createElement('article'),c=document.createElement('canvas'),label=document.createElement('b')
   c.width=144;c.height=108;c.setAttribute('aria-label',title)

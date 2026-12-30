@@ -1,4 +1,4 @@
-"""Validate the bundled examples. --sync refreshes the offline browser."""
+"""Find reference originals or validate the bundle. --sync refreshes the offline browser."""
 import argparse
 import csv
 from collections import defaultdict
@@ -139,13 +139,67 @@ def read_cards():
     return cards
 
 
+def find_cards(cards, query, group=None, issue=None):
+    """Literal search. Prefer IDs/titles and show each original once."""
+    words = query.casefold().split()
+    if not words:
+        raise ValueError("Enter an ID or a keyword")
+    if group and not any(c["group"] == group for c in cards):
+        raise ValueError("Unknown topic: " + group)
+    matches = []
+    for card in cards:
+        if (group and card["group"] != group) or (issue and issue not in card["tags"]):
+            continue
+        fields = [card[key].casefold() for key in ("id", "title", "family", "group",
+                                                   "look", "use", "original")]
+        # An exact ID must never hit a longer ID or an incidental filename.
+        scores = []
+        for word in words:
+            if re.fullmatch(r"[a-z][0-9]+", word):
+                score = 0 if word == fields[0] else None
+            else:
+                score = next((i for i, field in enumerate(fields[1:], 1) if word in field), None)
+            if score is None:
+                break
+            scores.append(score)
+        else:
+            matches.append((sum(scores), card))
+    seen = set()
+    results = []
+    for _, card in sorted(matches, key=lambda pair: pair[0]):
+        if card["id"] in seen:
+            continue
+        seen.update(card["copies"])
+        results.append(dict(id=card["id"], title=card["title"], group=card["group"],
+                            path=str(FOLDER / card["file"]), tags=card["tags"],
+                            look=card["look"], use=card["use"], avoid=card["avoid"],
+                            copies=card["copies"]))
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sync", action="store_true", help="Refresh embedded gallery data")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--sync", action="store_true", help="Refresh embedded gallery data")
+    mode.add_argument("--find", nargs="+", help="Look up an exact ID or keywords (all must match)")
+    parser.add_argument("--group", help="Restrict search to a topic, e.g. 家具陈设")
+    parser.add_argument("--issue", choices=["平", "碎", "重复"], help="Restrict search to a visual issue")
+    parser.add_argument("--limit", type=int, help="Number of distinct results to return (default 3)")
     parser.add_argument("--source", type=Path, help="Optional original folder to verify by name and SHA-256")
     args = parser.parse_args()
+    if args.find and args.source:
+        parser.error("--source is for validation, not search")
+    if not args.find and (args.group or args.issue or args.limit is not None):
+        parser.error("--group, --issue and --limit require --find")
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be positive")
     try:
         cards = read_cards()
+        if args.find:
+            results = find_cards(cards, " ".join(args.find), args.group, args.issue)
+            print(json.dumps(dict(matches=len(results), results=results[:args.limit or 3]),
+                             ensure_ascii=False, indent=2))
+            return 0
         if args.source:
             check_source(args.source)
         page = ROOT / "gallery.html"

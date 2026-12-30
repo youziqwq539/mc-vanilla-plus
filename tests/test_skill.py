@@ -241,6 +241,42 @@ class PNGTests(Command):
 
 
 class References(unittest.TestCase):
+    def test_reference_search_can_open_a_real_matching_original(self):
+        cards = catalog.read_cards()
+        result = catalog.find_cards(cards, "木纹 钉位", group="家具陈设", issue="重复")
+        bench = next(row for row in result if row["id"] == "F6")
+        self.assertEqual(Path(bench["path"]), catalog.FOLDER / "f6-bench.png")
+        self.assertTrue(Path(bench["path"]).is_file())
+        self.assertEqual(catalog.find_cards(cards, "f6"), [bench])
+        self.assertEqual(catalog.find_cards(cards, "F6", group="物品图标"), [])
+        self.assertEqual(catalog.find_cards(cards, "F6", issue="碎"), [])
+        self.assertEqual(catalog.find_cards(cards, "F6000"), [])
+        with self.assertRaises(ValueError):
+            catalog.find_cards(cards, "   ")
+        with self.assertRaises(ValueError):
+            catalog.find_cards(cards, "木", group="unknown")
+
+    def test_exact_reference_lookup_respects_requested_copy(self):
+        cards = catalog.read_cards()
+        matches = catalog.find_cards(cards, "烛光冷餐拼盘")
+        self.assertEqual(len(matches), 1)
+        self.assertEqual({matches[0]["id"], *matches[0]["copies"]}, {"R128", "R129"})
+        self.assertEqual(catalog.find_cards(cards, "r129")[0]["id"], "R129")
+        self.assertEqual([r["id"] for r in catalog.find_cards(cards, "F1")], ["F1"])
+
+    def test_cli_search_limits_results_without_writing(self):
+        out = io.StringIO()
+        gallery = ROOT / "references/gallery.html"
+        before = gallery.stat().st_mtime_ns
+        with patch.object(sys, "argv", ["catalog.py", "--find", "轮廓", "图标", "--limit", "1"]):
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(catalog.main(), 0)
+        self.assertEqual(before, gallery.stat().st_mtime_ns)
+        result = json.loads(out.getvalue())
+        self.assertGreater(result["matches"], 1)
+        self.assertEqual(len(result["results"]), 1)
+        self.assertTrue(Path(result["results"][0]["path"]).is_absolute())
+
     def test_model_comparison_views_and_links(self):
         page = ROOT / "references" / "lantern.html"
         for link in re.findall(r'(?:href|src)="([^"]+)"', page.read_text(encoding="utf-8")):
@@ -316,10 +352,16 @@ class References(unittest.TestCase):
 
     def test_repair_diagrams_match_text(self):
         notes = (ROOT / "references/review.md").read_text(encoding="utf-8")
-        html = (ROOT / "references/palette.html").read_text(encoding="utf-8")
+        data = (ROOT / "references/swatches.js").read_text(encoding="utf-8")
+        for page in ["palette.html", "gallery.html"]:
+            html = (ROOT / "references" / page).read_text(encoding="utf-8")
+            scripts = re.findall(r'<script[^>]+src="([^"]+)"', html)
+            self.assertIn("swatches.js", scripts)
+            for script in scripts:
+                self.assertTrue((ROOT / "references" / script).is_file())
         rows = [re.findall("[234]{8}", s) for s in notes.splitlines() if s.startswith("33333333")]
         self.assertEqual(len(rows), 6)
-        self.assertEqual(re.findall("'([234]{8})'",html), [s for col in zip(*rows) for s in col])
+        self.assertEqual(re.findall("'([234]{8})'", data), [s for col in zip(*rows) for s in col])
 
 
 if __name__ == "__main__":

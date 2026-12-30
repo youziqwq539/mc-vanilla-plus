@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' 'unsafe-inline' file:; script-src 'self' file:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: blob:; style-src 'self' 'unsafe-inline' file:; script-src 'self' file:;">
 <title>像素参考图册 · MC 原版增强</title>
 <link rel="stylesheet" href="gallery.css">
+<script defer src="swatches.js"></script>
 <script defer src="gallery.js"></script>
+<script defer src="study.js"></script>
 </head>
 <body>
 <header>
@@ -58,7 +60,7 @@
         <h3 class="caution">容易误读</h3><p id="avoid"></p>
       </div>
       <div class="controls">
-        <div class="actions"><button type="button" id="compare">并排对照</button><a id="original" href="gallery.md" target="_blank" rel="noopener">原图 ↗</a></div>
+        <div class="actions"><button type="button" id="study">对照试稿</button><button type="button" id="compare">并排对照</button><a id="original" href="gallery.md" target="_blank" rel="noopener">原图 ↗</a></div>
         <div class="buttons">
           <span id="count"></span>
           <button type="button" id="previous" aria-label="上一张" title="上一张（←）">←</button>
@@ -89,6 +91,51 @@
   <div class="sides">
     <section><select id="a" aria-label="第一张"></select><div><img id="imageA" alt=""></div><p id="noteA"></p></section>
     <section><select id="b" aria-label="第二张"></select><div><img id="imageB" alt=""></div><p id="noteB"></p></section>
+  </div>
+</dialog>
+<dialog id="proof" aria-labelledby="proofTitle">
+  <div class="dialogBar">
+    <h2 id="proofTitle" tabindex="-1" autofocus>对照试稿</h2>
+    <button id="demo" type="button">看木面练习</button>
+    <button id="closeProof" type="button" aria-label="关闭试稿对照">×</button>
+  </div>
+  <div class="proofBody">
+    <div class="proofIntro">
+      <p id="aim"></p>
+      <div class="magnify" role="group" aria-label="初稿和返修稿的显示方式">
+        <button type="button" data-mode="fit" aria-pressed="true">适配</button>
+        <button type="button" data-mode="actual" aria-pressed="false">原大</button>
+        <button type="button" data-mode="tile" aria-pressed="false">3 × 3</button>
+      </div>
+    </div>
+    <div class="proofGrid">
+      <section>
+        <h3>参考图<a id="studyOriginal" target="_blank" rel="noopener">看原图 ↗</a></h3>
+        <select id="studySource" aria-label="对照用的收藏图"></select>
+        <div class="proofWell"><img id="studyImage" alt=""></div>
+        <p id="studyLook"></p>
+      </section>
+      <section id="draft">
+        <h3>初稿</h3>
+        <div class="fileRow">
+          <span></span><button type="button" aria-label="选择初稿">选图</button>
+          <input type="file" accept=".png,.jpg,.jpeg,.webp,.gif" hidden>
+        </div>
+        <div class="proofWell"></div>
+        <p id="studyUse"></p>
+      </section>
+      <section id="repair">
+        <h3>返修稿</h3>
+        <div class="fileRow">
+          <span></span><button type="button" aria-label="选择返修稿">选图</button>
+          <input type="file" accept=".png,.jpg,.jpeg,.webp,.gif" hidden>
+        </div>
+        <div class="proofWell"></div>
+        <p id="studyCheck"></p>
+      </section>
+    </div>
+    <div id="proofStatus" role="status"></div>
+    <div class="proofFoot"><span id="proofHint"></span><button type="button" id="forget">清除本地图片</button></div>
   </div>
 </dialog>
 <noscript>请开启 JavaScript 或打开同目录的 gallery.md 选图表。</noscript>

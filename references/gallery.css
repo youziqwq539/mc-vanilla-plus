@@ -153,3 +153,53 @@ body:has(dialog[open]){overflow:hidden}
   nav a{white-space:nowrap}
   .brand{font-size:14px}
 }
+
+/* Reference, first draft and revision. */
+.controls,.actions{flex-wrap:wrap;gap:8px}
+#study,#proof button:not(.choose){padding:5px 11px;border:1px solid #bdcec0;border-radius:5px;color:var(--jade);font-size:14px;font-weight:600}
+#study,#proof .magnify button[aria-pressed=true]{color:white;background:var(--jade);border-color:var(--jade)}
+#study:hover{background:#163f35}
+#proof{width:min(1320px,95vw);height:fit-content;max-height:93vh;max-height:93dvh}
+#proof .dialogBar{padding:16px 22px;border-bottom:1px solid var(--line)}
+#proof .dialogBar h2{font-size:20px;margin-right:auto;outline:none}
+#studyOriginal{float:right;font-size:13px;font-weight:400}
+#proof #closeProof{padding:0;width:34px;height:34px;font:22px/1 system-ui}
+#proof button:hover:not([aria-pressed=true]){background:#e4ece1}
+.proofBody{overflow:auto;padding:17px 22px 19px}
+.proofIntro,.fileRow,.proofFoot,.magnify{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.proofIntro,.proofFoot{flex-wrap:wrap}
+.proofIntro p{color:var(--jade);font-size:16px;font-weight:600}
+.magnify{gap:4px}
+.proofGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 12px}
+.proofGrid section{min-width:0;display:grid;align-content:start;grid-template-rows:auto 38px auto auto;gap:10px}
+.proofGrid h3{margin:0;font-size:16px}
+.proofGrid p{font-size:14px;line-height:1.75}
+.proofGrid select,.fileRow{width:100%;min-width:0;font-size:14px}
+.proofGrid select:disabled{opacity:1;background:#f0f2eb;color:var(--ink)}
+.fileRow{border:1px solid var(--line);padding:2px 4px 2px 11px;border-radius:5px}
+.fileRow button{white-space:nowrap}
+.fileRow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.proofWell{height:clamp(200px,34vh,430px);border-radius:6px;overflow:auto;background:var(--art,#eae7dd);display:flex;align-items:safe center;justify-content:safe center}
+.proofWell .preview{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);flex:none}
+.proofWell .tiled{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+.proofWell img,.proofWell canvas{display:block;width:100%;height:100%;min-width:0;min-height:0}
+.proofGrid section:first-child .proofWell{overflow:hidden}
+#studyImage{object-fit:contain}
+#studyImage[src$="f6-bench.png"]{transform:scale(1.48)}
+.proofWell .choose{background:#f5f4ed;color:var(--jade);width:100%;height:100%;border:1px dashed #99ac9a;border-radius:6px}
+.proofFoot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+#proofStatus:not(:empty){padding:10px 0;color:var(--amber);font-size:14px}
+@media(max-width:780px){
+  #proof .dialogBar{padding:10px 12px;gap:6px}
+  #proof .dialogBar h2{font-size:17px}
+  .proofBody{padding:12px}
+  .proofIntro p{font-size:14px}
+  .proofGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px;margin-top:12px}
+  .proofGrid section:first-child{grid-column:1/-1}
+  .proofGrid section{gap:6px}
+  .proofWell{height:clamp(125px,21vh,215px)}
+  .proofGrid p{font-size:13px}
+  .fileRow{font-size:12px;padding-left:6px;gap:4px}
+  #proof .fileRow button{padding:4px 6px}
+}
+@media(max-width:365px){#proof #demo{font-size:12px;padding:4px}}

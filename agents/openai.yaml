@@ -1,7 +1,7 @@
 interface:
   display_name: "MC 原版增强像素美术"
-  short_description: "从零搭建可编辑模型，或保留模型重绘贴图。可选 Aseprite 和 Blockbench"
+  short_description: "从参考图拆解画法，搭建模型或保留造型重绘贴图，对照预览返修"
   brand_color: "#386253"
-  default_prompt: "用 $mc-vanilla-plus 根据我的描述和项目制作原版增强风格的物件。从零建模时先定造型、尺寸和结构，再排 UV。只重绘时保留原模型和 UV。要画贴图时先问我用 Aseprite、Blockbench 还是两种都试。检查体积、碎点和重复，交付可编辑文件与预览。"
+  default_prompt: "用 $mc-vanilla-plus 制作原版增强风格的物件。先选图拆解画法，试做一处并对照返修，再完成整件。只重绘时锁定模型和 UV。画贴图前先问我用 Aseprite、Blockbench 还是两种都试。交付可编辑文件和预览，指出借鉴和修正的位置。"
 policy:
   allow_implicit_invocation: true

@@ -10,7 +10,7 @@ The skill instructions, in-depth guides, and offline gallery are in Simplified C
 
 ## Tailor’s stall · In-game texture comparison
 
-Each prop uses the same model, UVs, and 128 × 128 atlas size across all three versions. **A** shows the Blockbench MCP textures currently used in *A Thousand Towns*. **B** and **C** show repaints made with `mc-vanilla-plus` using Aseprite MCP and Blockbench MCP, respectively.
+Each prop uses the same model, UVs, and 128 × 128 atlas size across all three versions. **A** shows the Blockbench MCP textures currently used in *A Thousand Towns*. **B** and **C** show independent repaints made with `mc-vanilla-plus` using Aseprite MCP and Blockbench MCP, respectively. The [pincushion review](references/study.md#裁缝摊复看) uses a fabric reference to compare the middle column.
 
 ![In-game views of the Two-Tier Wooden Thread Carousel, Wool Hedgehog Pincushion, and Walnut Embroidery Scroll Frame from left to right. Rows A, B, and C run from top to bottom.](assets/showcase/market-tailor/compare.en.png)
 
@@ -23,6 +23,17 @@ Each prop uses the same model, UVs, and 128 × 128 atlas size across all three v
 This camp lantern uses 13 cuboids. The model gives the handle its opening, sets the shade back into the frame, and gives the lid thickness. The textures add copper fasteners, vents, and patterns on the paper shade. Both versions share the same geometry and UVs.
 
 After downloading the skill, open `references/lantern.html` to compare the two finishes side by side from eight angles. You can also inspect the [five-layer Aseprite file](assets/samples/lantern/aseprite/trail_lamp.aseprite) and the [four-layer Blockbench project](assets/samples/lantern/blockbench/trail_lamp.bbmodel).
+
+## How the skill uses references
+
+On the [F6 bench](references/collection/f6-bench.png), the fasteners line up on all three back slats, but the streaks of grain end at different points. On a cabinet, the same idea keeps the drawers and handles aligned while varying the length of the grain.
+
+1. **Select references.** Open one to three relevant images for shape, material, and style. Your references and existing project assets take priority.
+2. **Study a detail.** Look at shading, cluster size, detail placement, and thickness. Separate painted details from scene lighting.
+3. **Apply it.** Try one face on the target pixel grid or UV layout. Keep the first draft and identify what should stay fixed.
+4. **Compare and revise.** Check the preview against the reference, correct visible problems in the editable source, then export and check again from the same angle. The handoff identifies the reference detail and the visible result.
+
+After downloading, open `references/gallery.html` and select **对照试稿** to compare a reference with your local draft and revision. Choose **看木面练习** for an 8 × 6 wood sample. The [worked examples](references/study.md) and [reference search guide](references/tools.md#按词查图) are in Simplified Chinese.
 
 ## Installation
 
@@ -127,7 +138,7 @@ Once you have the full folder, open these files in a browser.
 
 | File | What you can do |
 |---|---|
-| `references/gallery.html` | Browse 239 image files across 14 categories and 12 guided comparisons. Filter by keyword, subject, visual issue, or animation. Zoom in or compare any two images. |
+| `references/gallery.html` | Browse 239 image files across 14 categories and 12 guided comparisons. Filter and enlarge images, compare two references, or load a local draft and revision alongside a reference. |
 | `references/palette.html` | Explore 15 palettes with 108 colors, inspect wood grain samples, and preview textures on light and dark backgrounds or in a 3×3 grid. |
 | `references/lantern.html` | Compare the untextured lantern and both painted versions from eight angles. |
 

@@ -8,7 +8,7 @@
 
 ## 裁缝摊 · 三版贴图实机对比
 
-每件摆件的三版贴图都沿用同一套模型和 UV，图集均为 128 × 128 像素。**A** 是《千城百构》现用的 Blockbench MCP 版。**B** 和 **C** 都使用 `mc-vanilla-plus`，分别用 Aseprite MCP 和 Blockbench MCP 重绘。
+每件摆件的三版贴图都沿用同一套模型和 UV，图集均为 128 × 128 像素。**A** 是《千城百构》现用的 Blockbench MCP 版。**B** 和 **C** 都使用 `mc-vanilla-plus`，分别用 Aseprite MCP 和 Blockbench MCP 独立重绘。可以[对照软垫参考复看中列针插](references/study.md#裁缝摊复看)。
 
 ![裁缝摊游戏实拍。三列从左到右为双层木制线轴架、羊毛刺猬针插和双柱卷轴绣架，三行从上到下为 A、B、C 版贴图。](assets/showcase/market-tailor/compare.png)
 
@@ -19,6 +19,17 @@
 | ![营灯素模](assets/samples/lantern/structure.png) | ![青铜菱纹营灯](assets/samples/lantern/aseprite/preview.png) | ![赤铜火纹营灯](assets/samples/lantern/blockbench/preview.png) |
 
 这盏提梁营灯用了 13 个方块。提梁内孔、灯罩内退和顶盖厚度靠模型表现，铜扣、通风槽与灯纸纹样留给贴图。两版共用同一套几何和 UV。下载后打开 `references/lantern.html`，可以从八个角度同步比较，也能查看[五层 Aseprite 源稿](assets/samples/lantern/aseprite/trail_lamp.aseprite)和[四层 Blockbench 工程](assets/samples/lantern/blockbench/trail_lamp.bbmodel)。
+
+## 参考图怎么用
+
+看 [F6 木条长椅](references/collection/f6-bench.png)，三块靠背板的钉位整齐，木纹却在不同位置收住。把这个做法用到木柜上，可以保留抽屉间距和拉手位置，只改变木纹的长短。
+
+1. **选图**　按造型、材质和风格打开 1–3 张参考，优先用你指定的图和项目成品。
+2. **拆解**　看具体部位的色阶、色块大小、细节分布和结构厚度，分清贴图与场景光影。
+3. **应用**　按目标网格或 UV 先试一个面，保留初稿，确认哪些地方应当不动。
+4. **对照返修**　把参考和实际预览放在一起，找出偏差后回源稿修正，用同机位复查。交付时指出借鉴位置和实际变化。
+
+下载后用浏览器打开 `references/gallery.html`，点「对照试稿」可并排查看参考、初稿和返修稿。点「看木面练习」体验 8 × 6 木面的修改过程。详见[四步示范](references/study.md)和[按词查图](references/tools.md#按词查图)。
 
 ## 安装
 
@@ -123,7 +134,7 @@ npx "@pebbly/aseprite-ai-artist" doctor
 
 | 入口 | 用途 |
 |---|---|
-| `references/gallery.html` | 239 份图像文件、14 个题材、12 组精讲。可按关键词、题材、问题和动图筛选，放大或任选两图比较 |
+| `references/gallery.html` | 239 份图像文件、14 个题材、12 组精讲。可筛选、放大、任选两张参考比较，或载入本地初稿和返修稿，对照原图查看 |
 | `references/palette.html` | 15 组色板、108 个色值、木纹试片、深浅底预览与 3×3 平铺 |
 | `references/lantern.html` | 同一盏营灯的素模、两套贴图和八个视角 |
 

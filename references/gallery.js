@@ -54,7 +54,7 @@ for (const name of groups) {
   b.onclick = () => { group = name; filter(); };
   el('groups').append(b);
   if (name === groups[0]) continue;
-  for (const id of ['a', 'b']) {
+  for (const id of ['a', 'b', 'studySource']) {
     const optgroup = node('optgroup', '');
     optgroup.label = name;
     for (const c of entries.filter(e => e.group === name)) optgroup.append(new Option(label(c), c.id));
@@ -240,4 +240,5 @@ el('close').onclick = () => el('viewer').close();
 window.addEventListener('resize', () => {
   if (el('viewer').open && !scale) resize(0);
 });
-filter(location.hash.slice(1).toUpperCase());
+const openWoodLesson = location.hash === '#wood';
+filter(openWoodLesson ? 'F6' : location.hash.slice(1).toUpperCase());
